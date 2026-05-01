@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="root" prefHeight="650.0" prefWidth="1000.0" stylesheets="@../style/application.css" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.RentalManagementFormController">
+    <children>
+        <VBox spacing="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+            <children>
+
+                <!-- Header Section with Back Button and Subtitle -->
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#btnBackOnAction" styleClass="btn-back" text="&lt; Back To Dashboard" />
+                        <VBox spacing="2.0">
+                            <children>
+                                <Label styleClass="header-label" text="Rental &amp; Returns Management" />
+                                <!-- Elegant Gray Subtitle -->
+                                <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;" text="Manage book issues, process returns, and track transaction histories" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <!-- Action Area: Issue and Return Side-by-Side -->
+                <HBox alignment="CENTER_LEFT" spacing="30.0">
+                    <children>
+
+                        <!-- Issue Section -->
+                        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #2980b9;" text="Issue New Rental" />
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <TextField fx:id="txtCustomerId" prefHeight="35.0" promptText="Customer ID" HBox.hgrow="ALWAYS" />
+                                        <TextField fx:id="txtBookId" prefHeight="35.0" promptText="Book ID" HBox.hgrow="ALWAYS" />
+                                        <TextField fx:id="txtDays" prefHeight="35.0" promptText="Days" HBox.hgrow="ALWAYS" />
+                                        <!-- Taller button with Issue emoji -->
+                                        <Button mnemonicParsing="false" onAction="#btnIssueBookOnAction" prefHeight="35.0" prefWidth="130.0" styleClass="btn-success" text="📤 Issue Book" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Vertical Line Separator -->
+                        <Separator orientation="VERTICAL" />
+
+                        <!-- Return Section -->
+                        <VBox spacing="10.0" HBox.hgrow="NEVER">
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #c0392b;" text="Process Return" />
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <TextField fx:id="txtTransactionId" prefHeight="35.0" prefWidth="120.0" promptText="TX ID" />
+                                        <!-- Taller button with Return emoji -->
+                                        <Button mnemonicParsing="false" onAction="#btnProcessReturnOnAction" prefHeight="35.0" prefWidth="150.0" styleClass="btn-warning" text="📥 Process Return" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <!-- Search & Export Row -->
+                <HBox spacing="15.0">
+                    <children>
+                        <TextField fx:id="txtSearch" prefHeight="35.0" promptText="🔍 Search by Transaction ID, Customer Name, Book Title, or Status..." style="-fx-background-radius: 20;" HBox.hgrow="ALWAYS" />
+                        <!-- Export button matching the new height with a chart emoji -->
+                        <Button mnemonicParsing="false" onAction="#btnExportReportOnAction" prefHeight="35.0" prefWidth="160.0" style="-fx-background-color: #8e44ad; -fx-text-fill: white;" text="📊 Export to Excel" />
+                    </children>
+                </HBox>
+
+                <!-- Responsive Table -->
+                <TableView fx:id="tblRentals" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colTxId" prefWidth="60.0" text="TX ID" />
+                        <TableColumn fx:id="colCustomerName" prefWidth="160.0" text="Customer" />
+                        <TableColumn fx:id="colBookTitle" prefWidth="200.0" text="Book" />
+                        <TableColumn fx:id="colIssueDate" prefWidth="100.0" text="Issue Date" />
+                        <TableColumn fx:id="colDueDate" prefWidth="100.0" text="Due Date" />
+                        <TableColumn fx:id="colReturnDate" prefWidth="100.0" text="Returned On" />
+                        <TableColumn fx:id="colFine" prefWidth="80.0" text="Fine ($)" />
+                        <TableColumn fx:id="colStatus" prefWidth="100.0" text="Status" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

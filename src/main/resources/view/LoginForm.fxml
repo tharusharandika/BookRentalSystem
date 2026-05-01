@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- 1. Linked the CSS file and applied the dark-bg class to the root -->
+<StackPane fx:id="root" prefHeight="500.0" prefWidth="700.0" styleClass="dark-bg" stylesheets="@../style/application.css" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginFormController">
+    <children>
+
+        <!-- 2. Changed the inner card to a VBox and applied the login-card CSS class -->
+        <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="380.0" spacing="20.0" styleClass="login-card">
+            <children>
+
+                <!-- Headers -->
+                <VBox alignment="CENTER" spacing="5.0">
+                    <children>
+                        <Label styleClass="header-label" text="Welcome Back" />
+                        <!-- Added a subtle gray subtitle for a professional touch -->
+                        <Label style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;" text="Please login to your account" />
+                    </children>
+                </VBox>
+
+                <!-- Input Fields Group -->
+                <VBox spacing="15.0">
+                    <children>
+                        <!-- Increased height slightly to 40.0 for a modern, clickable feel -->
+                        <TextField fx:id="txtUsername" prefHeight="40.0" promptText="Username" />
+                        <PasswordField fx:id="txtPassword" prefHeight="40.0" promptText="Password" />
+                    </children>
+                    <!-- Pushed the text fields down slightly from the header -->
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </VBox>
+
+                <!-- 3. Applied btn-primary and kept the defaultButton="true" for the Enter key! -->
+                <Button defaultButton="true" mnemonicParsing="false" onAction="#btnLoginOnAction" prefHeight="40.0" prefWidth="400.0" styleClass="btn-primary" text="LOGIN">
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </Button>
+
+            </children>
+        </VBox>
+
+    </children>
+</StackPane>

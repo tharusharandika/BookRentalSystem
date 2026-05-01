@@ -1,0 +1,161 @@
+/* --- Global Variables (Colors & Fonts) --- */
+* {
+    -fx-primary-color: #2c3e50;      /* Dark Blue (Headers, App Background) */
+    -fx-secondary-color: #34495e;    /* Slightly lighter blue */
+    -fx-accent-color: #3498db;       /* Bright Blue (Highlights) */
+    -fx-success-color: #27ae60;      /* Green (Save) */
+    -fx-warning-color: #e67e22;      /* Orange (Returns) */
+    -fx-danger-color: #c0392b;       /* Red (Delete) */
+    -fx-text-light: #ecf0f1;         /* Off-White text */
+    -fx-text-dark: #2c3e50;          /* Dark text */
+    -fx-bg-light: #ffffff;           /* White Backgrounds */
+    -fx-bg-gray: #f5f6fa;            /* Light gray background */
+    -fx-font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+/* --- AnchorPane & VBox Backgrounds --- */
+.root {
+    -fx-background-color: -fx-bg-gray;
+    -fx-font-family: -fx-font-family;
+}
+
+/* The dark background used in Dashboard/Login */
+.dark-bg {
+    -fx-background-color: -fx-primary-color;
+}
+
+/* --- Labels --- */
+.label {
+    -fx-text-fill: -fx-text-dark;
+}
+
+.header-label {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-primary-color;
+}
+
+/* --- Text Fields --- */
+.text-field, .password-field {
+    -fx-background-color: -fx-bg-light;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-text-dark;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: -fx-accent-color;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.3), 5, 0, 0, 0);
+}
+
+/* --- Buttons --- */
+.button {
+    -fx-padding: 8px 16px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-cursor: hand;
+    -fx-text-fill: -fx-text-light;
+}
+
+/* Button Hover Effect (Generic) */
+.button:hover {
+    -fx-opacity: 0.9;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 3, 0, 0, 2);
+}
+
+/* Specific Button Classes */
+.btn-primary { -fx-background-color: -fx-accent-color; }
+.btn-success { -fx-background-color: -fx-success-color; }
+.btn-danger { -fx-background-color: -fx-danger-color; }
+.btn-warning { -fx-background-color: -fx-warning-color; }
+
+/* Dashboard Buttons */
+.btn-dashboard {
+    -fx-background-color: -fx-bg-light;
+    -fx-text-fill: -fx-primary-color;
+    -fx-font-size: 16px;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+}
+
+.btn-dashboard:hover {
+    -fx-background-color: -fx-accent-color;
+    -fx-text-fill: -fx-text-light;
+    -fx-translate-y: -2px; /* Slight lift effect */
+}
+
+/* --- TableView --- */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4px;
+}
+
+/* Table Column Headers */
+.table-view .column-header-background {
+    -fx-background-color: -fx-secondary-color;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+    -fx-border-width: 0 1 0 0;
+    -fx-border-color: #2c3e50;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -fx-text-light;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 0 0 0 10px;
+}
+
+/* Table Rows */
+.table-row-cell {
+    -fx-background-color: -fx-bg-light;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #ecf0f1;
+    -fx-cell-size: 35px;
+}
+
+/* Alternating Row Colors */
+.table-row-cell:odd {
+    -fx-background-color: #fafbfc;
+}
+
+/* Selected Row */
+.table-row-cell:selected {
+    -fx-background-color: -fx-accent-color;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: -fx-text-light;
+}
+
+/* --- The Login Card --- */
+.login-card {
+    -fx-background-color: -fx-bg-light;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 15, 0, 0, 10);
+    -fx-padding: 30px;
+}
+/* --- Back Button --- */
+.btn-back {
+    -fx-background-color: transparent; /* Blends into the background */
+    -fx-text-fill: -fx-primary-color;  /* Dark text */
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-back:hover {
+    -fx-background-color: #bdc3c7;     /* Light gray highlight on hover */
+    -fx-effect: none;                  /* Removes the generic drop shadow */
+}
